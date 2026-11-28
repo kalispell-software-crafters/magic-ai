@@ -1,0 +1,33 @@
+# Central configuration for the Magic API POC.
+# Read it through magic_api.utils.config, never parse this file directly.
+#
+# Overrides:
+#   MAGIC_API_CONFIG=/path/to/other.yaml   use a different file
+#   MAGIC_<SECTION>_<KEY>=value            override one value, e.g.
+#                                          MAGIC_BACKEND_PORT=9001
+#                                          MAGIC_DATABASE_URL=sqlite:////tmp/magic.db
+#                                          (lists are comma-separated)
+# Relative sqlite paths and directories resolve against the repository root.
+
+ui:
+  host: 127.0.0.1
+  port: 8000
+
+backend:
+  host: 127.0.0.1
+  port: 8001
+  cors_origins:            # origins allowed to call the backend from a browser
+    - http://127.0.0.1:8000
+    - http://localhost:8000
+  default_limit: 20
+  max_limit: 100
+
+ai:
+  # "rules" = built-in rule-based question parser. No external AI provider or
+  # API key is needed to run the POC.
+  provider: rules
+
+database:
+  url: sqlite:///data/magic.db
+  bulk_dir: bulk-data           # where card-data-download/driver.py writes files
+  bulk_prefix: oracle-cards     # which downloaded file the loader picks up
