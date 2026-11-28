@@ -133,3 +133,6 @@ dmypy.json
 
 # Project data downloads
 bulk-data/
+
+# POC local card database
+data/

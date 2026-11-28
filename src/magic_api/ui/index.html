@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic API</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #14111c; color: #ece8f5; }
+    main { max-width: 1000px; margin: 0 auto; padding: 24px 20px 40px; }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .sub { color: #9a91b5; margin: 0 0 18px; font-size: .9rem; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; padding: 11px 13px; border-radius: 8px; border: 1px solid #3a3256; background: #1c1729; color: inherit; font-size: 1rem; }
+    button { padding: 11px 18px; border: 0; border-radius: 8px; background: #7a5cff; color: #fff; cursor: pointer; font-size: 1rem; }
+    button:disabled { opacity: .5; cursor: wait; }
+    .examples { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .examples button { padding: 4px 10px; font-size: .8rem; background: #2a2340; }
+    #banner { margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; background: #5a1d28; display: none; }
+    #status { margin: 18px 0 4px; }
+    #interp { color: #9a91b5; font-size: .85rem; margin: 0 0 14px; }
+    #results { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+    .card { background: #1c1729; border-radius: 10px; overflow: hidden; }
+    .card img { width: 100%; display: block; }
+    .card .noimg { padding: 14px; min-height: 120px; }
+    .card .meta { padding: 8px 10px 10px; font-size: .8rem; color: #b9b1d0; }
+    .card .meta b { color: #ece8f5; display: block; }
+    .card a { color: #b7a6ff; }
+    #more { margin: 18px auto 0; display: none; }
+    footer { margin-top: 36px; font-size: .7rem; color: #7d7499; }
+    footer a { color: #9a91b5; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Magic API</h1>
+  <p class="sub">Ask about Magic: The Gathering cards in plain English.</p>
+
+  <form id="form" autocomplete="off">
+    <input id="q" placeholder="e.g. blue creatures with flying, mana value 3 or less, for commander" maxlength="500" required>
+    <button id="go" type="submit">Search</button>
+  </form>
+  <div class="examples" id="examples"></div>
+  <div id="banner"></div>
+
+  <div id="status"></div>
+  <p id="interp"></p>
+  <div id="results"></div>
+  <button id="more" type="button">Show more</button>
+
+  <footer>
+    Unofficial Fan Content permitted under the
+    <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Fan Content Policy</a>.
+    Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &copy;Wizards of the Coast LLC.
+    &middot; <a id="docs" href="#" target="_blank" rel="noopener">API docs</a>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
